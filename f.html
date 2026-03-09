@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Homes - فندق الكلاب</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg: #FEF7F0;
+            --fg: #1A1A2E;
+            --muted: #6B7280;
+            --accent: #E07A5F;
+            --accent-dark: #C45D3E;
+            --accent-light: #F4A582;
+            --card: #FFFFFF;
+            --border: #F0E6DE;
+            --secondary: #3D5A80;
+            --secondary-light: #5C7A9E;
+            --tertiary: #81B29A;
+            --cream: #FDF6EE;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .font-display { font-family: 'Playfair Display', serif; }
+
+        .pattern-bg {
+            background: 
+                radial-gradient(ellipse at 0% 0%, rgba(224, 122, 95, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 100% 100%, rgba(61, 90, 128, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(129, 178, 154, 0.05) 0%, transparent 60%);
+            position: relative;
+        }
+
+        .pattern-bg::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23E07A5F' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-delay-1 { transition-delay: 0.1s; }
+        .animate-delay-2 { transition-delay: 0.2s; }
+        .animate-delay-3 { transition-delay: 0.3s; }
+        .animate-delay-4 { transition-delay: 0.4s; }
+
+        .nav-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--fg);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link:hover { color: var(--accent); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 25px rgba(224, 122, 95, 0.35);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before { left: 100%; }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(224, 122, 95, 0.45);
+        }
+
+        .btn-primary:active { transform: translateY(-1px); }
+        .btn-primary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .service-card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 4px 24px rgba(26, 26, 46, 0.06);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--tertiary));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before { transform: scaleX(1); transform-origin: left; }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(26, 26, 46, 0.12);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            background: var(--card);
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(224, 122, 95, 0.12);
+        }
+
+        .form-input.error {
+            border-color: #D64545;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 320px;
+            height: 100vh;
+            background: var(--card);
+            box-shadow: -10px 0 40px rgba(0,0,0,0.15);
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            padding: 2rem;
+        }
+
+        .mobile-menu.open { right: 0; }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 46, 0.6);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .overlay.open { opacity: 1; visibility: visible; }
+
+        .floating { animation: float 5s ease-in-out infinite; }
+        .floating-delay { animation: float 5s ease-in-out infinite 1.5s; }
+
+        .icon-box {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(224, 122, 95, 0.1), rgba(129, 178, 154, 0.1));
+            margin-bottom: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .icon-box {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .service-card:hover .icon-box svg { stroke: white; }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 46, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 2000;
+        }
+
+        .modal.show { opacity: 1; visibility: visible; }
+
+        .modal-content {
+            background: var(--card);
+            padding: 2.5rem;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 420px;
+            margin: 1rem;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.show .modal-content { transform: scale(1); }
+
+        .footer-gradient {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--fg) 100%);
+        }
+
+        .price-card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card.popular {
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(26, 26, 46, 0.1);
+        }
+
+        .price-card.popular:hover { transform: scale(1.02) translateY(-5px); }
+
+        .popular-badge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            color: white;
+            padding: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+        }
+
+        .hero-gradient {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(224, 122, 95, 0.12), rgba(129, 178, 154, 0.12));
+            color: var(--accent-dark);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--tertiary));
+            border-radius: 2px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .hero-image-container {
+            position: relative;
+        }
+
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            bottom: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            border-radius: 28px;
+            z-index: -1;
+            opacity: 0.2;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--tertiary));
+        }
+    </style>
+</head>
+<body class="pattern-bg">
+
+    <!-- Navigation -->
+    <nav class="nav-container fixed top-0 left-0 right-0 z-50" role="navigation">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-dark)] flex items-center justify-center shadow-lg">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.5v.5c0 1.1.9 2 2 2s2-.9 2-2v-.5c1.2-.7 2-2 2-3.5a4 4 0 0 0-4-4z"/>
+                            <path d="M8 14v.5"/><path d="M16 14v.5"/>
+                            <path d="M11.25 16.25h1.5L12 17l-.75-.75z"/>
+                            <path d="M4.5 12c-1.4 0-2.5 1.1-2.5 2.5 0 1 .6 1.9 1.5 2.3v.2c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5"/>
+                            <path d="M19.5 12c1.4 0 2.5 1.1 2.5 2.5 0 1-.6 1.9-1.5 2.3v.2c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display text-xl font-bold text-[var(--fg)]">Loving Homes</span>
+                        <span class="block text-xs text-[var(--muted)] -mt-1">فندق الكلاب</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="#home" class="nav-link active">الرئيسية</a>
+                    <a href="#services" class="nav-link">خدماتنا</a>
+                    <a href="#pricing" class="nav-link">الأسعار</a>
+                    <a href="#booking" class="nav-link">الحجز</a>
+                    <a href="#contact" class="nav-link">اتصل بنا</a>
+                </div>
+
+                <a href="#booking" class="hidden md:block btn-primary py-3 px-6 text-sm">احجز الآن</a>
+
+                <button class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" id="menuBtn" aria-label="فتح القائمة">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="overlay" id="overlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="absolute top-4 left-4 p-2 rounded-lg hover:bg-gray-100" id="closeMenuBtn" aria-label="إغلاق">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <nav class="mt-14 flex flex-col gap-3">
+            <a href="#home" class="text-lg py-3 border-b border-[var(--border)] block">الرئيسية</a>
+            <a href="#services" class="text-lg py-3 border-b border-[var(--border)] block">خدماتنا</a>
+            <a href="#pricing" class="text-lg py-3 border-b border-[var(--border)] block">الأسعار</a>
+            <a href="#booking" class="text-lg py-3 border-b border-[var(--border)] block">الحجز</a>
+            <a href="#contact" class="text-lg py-3 border-b border-[var(--border)] block">اتصل بنا</a>
+            <a href="#booking" class="btn-primary text-center mt-4">احجز الآن</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section relative overflow-hidden">
+        <div class="hero-gradient w-80 h-80 bg-[var(--accent)] top-32 -left-20 hidden lg:block"></div>
+        <div class="hero-gradient w-64 h-64 bg-[var(--tertiary)] bottom-32 right-0 hidden lg:block"></div>
+        <div class="hero-gradient w-48 h-48 bg-[var(--secondary)] top-1/2 left-1/3 hidden lg:block"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="animate-on-scroll">
+                        <span class="section-badge">مرحباً بكم في Loving Homes</span>
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                            حيث يحصل
+                            <span class="block bg-gradient-to-l from-[var(--accent)] to-[var(--secondary)] bg-clip-text text-transparent">أصدقاؤكم على الأفضل</span>
+                        </h1>
+                        <p class="text-lg text-[var(--muted)] mb-8 leading-relaxed max-w-lg">
+                            نقدم لكلابكم تجربة إقامة استثنائية مليئة بالحب والرعاية على مدار الساعة. فريقنا المتخصص يضمن راحة وسعادة صديقكم العائلي.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#booking" class="btn-primary">
+                                احجز الآن
+                                <svg class="inline-block mr-2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                                </svg>
+                            </a>
+                            <a href="#services" class="btn-secondary">اكتشف خدماتنا</a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mt-12 animate-on-scroll animate-delay-2">
+                        <div class="stat-card text-center p-4 rounded-2xl">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-[var(--accent)]">500+</div>
+                            <div class="text-sm text-[var(--muted)]">عميل سعيد</div>
+                        </div>
+                        <div class="stat-card text-center p-4 rounded-2xl">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-[var(--secondary)]">10</div>
+                            <div class="text-sm text-[var(--muted)]">سنوات خبرة</div>
+                        </div>
+                        <div class="stat-card text-center p-4 rounded-2xl">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-[var(--tertiary)]">24/7</div>
+                            <div class="text-sm text-[var(--muted)]">رعاية مستمرة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2 animate-on-scroll animate-delay-1">
+                    <div class="hero-image-container">
+                        <div class="aspect-[4/5] max-w-md mx-auto rounded-3xl overflow-hidden shadow-2xl">
+                            <img 
+                                src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600&h=750&fit=crop" 
+                                alt="كلب سعيد في Loving Homes"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-white rounded-2xl p-4 shadow-xl floating hidden sm:flex items-center gap-3 border border-[var(--border)]">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--tertiary)] to-[var(--tertiary)]/70 flex items-center justify-center">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-bold text-[var(--fg)]">متاح الآن</div>
+                                <div class="text-sm text-[var(--muted)]">أماكن للحجز</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 lg:py-28 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 animate-on-scroll">
+                <span class="section-badge">خدماتنا المميزة</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">كل ما يحتاجه صديقكم</h2>
+                <div class="section-divider"></div>
+                <p class="text-lg text-[var(--muted)] max-w-2xl mx-auto">
+                    نقدم مجموعة شاملة من الخدمات المصممة خصيصاً لراحة وسعادة كلابكم
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <article class="service-card animate-on-scroll animate-delay-1">
+                    <div class="icon-box">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-2 text-[var(--fg)]">إقامة فاخرة</h3>
+                    <p class="text-[var(--muted)] leading-relaxed">غرف مكيفة وواسعة مع أسرّة مريحة ونظافة يومية</p>
+                </article>
+
+                <article class="service-card animate-on-scroll animate-delay-2">
+                    <div class="icon-box">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                            <line x1="9" y1="9" x2="9.01" y2="9"/>
+                            <line x1="15" y1="9" x2="15.01" y2="9"/>
+                        </svg>
+                    </div>
+ <h3 class="font-display text-xl font-bold mb-2 text-[var(--fg)]">العناية والتجميل</h3>
+                    <p class="text-[var(--muted)] leading-relaxed">استحمام، تسريح، قص أظافر بواسطة خبراء متخصصين</p>
+                </article>
+
+                <article class="service-card animate-on-scroll animate-delay-3">
+                    <div class="icon-box">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polygon points="10 8 16 12 10 16 10 8"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-2 text-[var(--fg)]">منطقة لعب آمنة</h3>
+                    <p class="text-[var(--muted)] leading-relaxed">مساحات خارجية وداخلية للعب تحت إشراف مستمر</p>
+                </article>
+
+                <article class="service-card animate-on-scroll animate-delay-4">
+                    <div class="icon-box">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                            <line x1="6" y1="1" x2="6" y2="4"/>
+                            <line x1="10" y1="1" x2="10" y2="4"/>
+                            <line x1="14" y1="1" x2="14" y2="4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-2 text-[var(--fg)]">تغذية صحية</h3>
+                    <p class="text-[var(--muted)] leading-relaxed">وجبات منتظمة عالية الجودة تناسب احتياجات كل كلب</p>
+                </article>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mt-10">
+                <div class="service-card flex gap-5 animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=200&h=140&fit=crop" alt="كلاب تلعب" class="w-28 h-28 rounded-xl object-cover flex-shrink-0">
+                    <div>
+                        <h3 class="font-display text-lg font-bold mb-2 text-[var(--fg)]">رعاية طبية متكاملة</h3>
+                        <p class="text-[var(--muted)] text-sm">فحوصات دورية وإسعافات أولية مع توفر طبيب بيطري على مدار الساعة لضمان صحة وسلامة كلابكم</p>
+                    </div>
+                </div>
+                <div class="service-card flex gap-5 animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=200&h=140&fit=crop" alt="تدريب الكلاب" class="w-28 h-28 rounded-xl object-cover flex-shrink-0">
+                    <div>
+                        <h3 class="font-display text-lg font-bold mb-2 text-[var(--fg)]">تدريب مهني</h3>
+                        <p class="text-[var(--muted)] text-sm">جلسات تدريب فردية وجماعية لتحسين سلوك وطاعة كلبكم بواسطة مدربين محترفين</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 lg:py-28 bg-gradient-to-b from-[var(--cream)] to-[var(--bg)] relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 animate-on-scroll">
+                <span class="section-badge">أسعارنا</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">خطط تناسب الجميع</h2>
+                <div class="section-divider"></div>
+                <p class="text-lg text-[var(--muted)] max-w-2xl mx-auto">
+                    أسعار تنافسية مع جودة خدمة لا تُضاهى
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Silver -->
+                <div class="price-card animate-on-scroll animate-delay-1">
+                    <div class="text-[var(--muted)] mb-1">الباقة الفضية</div>
+                    <h3 class="font-display text-2xl font-bold mb-2">الإقامة اليومية</h3>
+                    <div class="text-4xl font-bold text-[var(--accent)] mb-1">30 <span class="text-lg font-normal">دينار</span></div>
+                    <div class="text-sm text-[var(--muted)] mb-6">لليوم الواحد</div>
+                    <ul class="text-right space-y-3 mb-8">
+                        <li class="flex items-center gap-2">
+                            <svg class="text-[var(--tertiary)] flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            إقامة مكيفة
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="text-[var(--tertiary)] flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            3 وجبات يومية
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="text-[var(--tertiary)] flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            وقت لعب يومي
+                        </li>
+                    </ul>
+                    <a href="#booking" class="btn-secondary w-full block text-center">اختر هذه الباقة</a>
+                </div>
+
+                <!-- Gold - Popular -->
+                <div class="price-card popular animate-on-scroll animate-delay-2">
+                    <div class="popular-badge">الأكثر طلباً</div>
+                    <div class="text-[var(--muted)] mb-1 mt-6">الباقة الذهبية</div>
+                    <h3 class="font-display text-2xl font-bold mb-2">الإقامة الأسبوعية</h3>
+                    <div class="text-4xl font-bold text-[var(--accent)] mb-1">180 <span class="text-lg font-normal">دينار</span></div>
+                    <div class="text-sm text-[var(--muted)] mb-6">للأسبوع الكامل</div>
+                    <ul class="text-right space-y-3 mb-8">
+                        <li class="flex items-center gap-2">
+                            <svg class="text-[var(--tertiary)] flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            كل مميزات الفضية
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="text-[var(--tertiary)] flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            جلسة تجميل مجانية
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="text-[var(--tertiary)] flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            تقرير يومي بالصور
+                        </li>
+                    </ul>
+                    <a href="#booking" class="btn-primary w-full block text-center">اختر هذه الباقة</a>
+                </div>
+
+                <!-- Platinum -->
+                <div class="price-card animate-on-scroll animate-delay-3">
+                    <div class="text-[var(--muted)] mb-1">الباقة الماسية</div>
+                    <h3 class="font-display text-2xl font-bold mb-2">الإقامة الشهرية</h3>
+                    <div class="text-4xl font-bold text-[var(--accent)] mb-1">640 <span class="text-lg font-normal">دينار</span></div>
+                    <div class="text-sm text-[var(--muted)] mb-6">للشهر الكامل</div>
+                    <ul class="text-right space-y-3 mb-8">
+                        <li class="flex items-center gap-2">
+                            <svg class="text-[var(--tertiary)] flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            كل مميزات الذهبية
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="text-[var(--tertiary)] flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            4 جلسات تدريب
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="text-[var(--tertiary)] flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            رعاية بيطرية مجانية
+                        </li>
+                    </ul>
+                    <a href="#booking" class="btn-secondary w-full block text-center">اختر هذه الباقة</a>
+                </div>
+            </div>
+
+            <!-- Additional Services Pricing -->
+            <div class="mt-12 bg-white rounded-2xl p-6 shadow-lg animate-on-scroll">
+                <h3 class="font-display text-xl font-bold mb-4 text-center">خدمات إضافية</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="text-center p-4 rounded-xl bg-gradient-to-br from-[var(--cream)] to-white border border-[var(--border)]">
+                        <div class="font-bold text-[var(--fg)]">الرعاية النهارية</div>
+                        <div class="text-[var(--accent)] font-bold text-lg">16 دينار</div>
+                    </div>
+                    <div class="text-center p-4 rounded-xl bg-gradient-to-br from-[var(--cream)] to-white border border-[var(--border)]">
+                        <div class="font-bold text-[var(--fg)]">التجميل الكامل</div>
+                        <div class="text-[var(--accent)] font-bold text-lg">40 دينار</div>
+                    </div>
+                    <div class="text-center p-4 rounded-xl bg-gradient-to-br from-[var(--cream)] to-white border border-[var(--border)]">
+                        <div class="font-bold text-[var(--fg)]">التجميل السريع</div>
+                        <div class="text-[var(--accent)] font-bold text-lg">24 دينار</div>
+                    </div>
+                    <div class="text-center p-4 rounded-xl bg-gradient-to-br from-[var(--cream)] to-white border border-[var(--border)]">
+                        <div class="font-bold text-[var(--fg)]">جلسة تدريب</div>
+                        <div class="text-[var(--accent)] font-bold text-lg">20 دينار</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-20 lg:py-28 relative z-10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 animate-on-scroll">
+                <span class="section-badge">احجز الآن</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">احجز لصديقكم</h2>
+                <div class="section-divider"></div>
+                <p class="text-lg text-[var(--muted)]">املأ النموذج وسنتواصل معكم خلال ساعات لتأكيد الحجز</p>
+            </div>
+
+            <form id="bookingForm" class="bg-white rounded-3xl shadow-xl p-6 sm:p-10 border border-[var(--border)] animate-on-scroll">
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="ownerName" class="block text-sm font-semibold mb-2">اسم المالك *</label>
+                        <input type="text" id="ownerName" name="ownerName" class="form-input" placeholder="الاسم الكامل" required>
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-semibold mb-2">رقم الهاتف *</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="07xxxxxxxx" required>
+                    </div>
+                    <div>
+                        <label for="dogName" class="block text-sm font-semibold mb-2">اسم الكلب *</label>
+                        <input type="text" id="dogName" name="dogName" class="form-input" placeholder="اسم صديقكم" required>
+                    </div>
+                    <div>
+                        <label for="duration" class="block text-sm font-semibold mb-2">مدة الإقامة *</label>
+                        <select id="duration" name="duration" class="form-input" required>
+                            <option value="">اختر المدة</option>
+                            <option value="1">يوم واحد</option>
+                            <option value="3">3 أيام</option>
+                            <option value="7">أسبوع</option>
+                            <option value="14">أسبوعان</option>
+                            <option value="30">شهر</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="service" class="block text-sm font-semibold mb-2">الخدمة المطلوبة</label>
+                        <select id="service" name="service" class="form-input">
+                            <option value="boarding">إقامة فقط</option>
+                            <option value="boarding-grooming">إقامة + تجميل</option>
+                            <option value="daycare">رعاية نهارية</option>
+                            <option value="grooming">تجميل فقط</option>
+                            <option value="training">تدريب</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="message" class="block text-sm font-semibold mb-2">ملاحظات إضافية</label>
+                        <textarea id="message" name="message" class="form-input min-h-[100px] resize-none" placeholder="أي معلومات عن صديقكم (حالة صحية، عادات غذائية...)"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary w-full mt-8 text-lg">
+                    تأكيد الحجز
+                    <svg class="inline-block mr-2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 lg:py-28 bg-gradient-to-b from-[var(--cream)] to-[var(--bg)] relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 animate-on-scroll">
+                <span class="section-badge">تواصل معنا</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">نحن هنا لمساعدتك</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="space-y-5 animate-on-scroll">
+                    <div class="service-card flex gap-4">
+                        <div class="icon-box flex-shrink-0">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold mb-1">العنوان</h3>
+                            <p class="text-[var(--muted)]">شارع الملكة رانيا، عبدون<br>عمان، الأردن</p>
+                        </div>
+                    </div>
+
+                    <div class="service-card flex gap-4">
+                        <div class="icon-box flex-shrink-0">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold mb-1">الهاتف</h3>
+                            <p class="text-[var(--muted)]">+962 79 123 4567<br>+962 6 234 5678</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-5 animate-on-scroll animate-delay-2">
+                    <div class="service-card flex gap-4">
+                        <div class="icon-box flex-shrink-0">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold mb-1">البريد الإلكتروني</h3>
+                            <p class="text-[var(--muted)]">info@lovinghomes.jo<br>booking@lovinghomes.jo</p>
+                        </div>
+                    </div>
+
+                    <div class="service-card flex gap-4">
+                        <div class="icon-box flex-shrink-0">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold mb-1">ساعات العمل</h3>
+                            <p class="text-[var(--muted)]">السبت - الخميس: 8 ص - 10 م<br>الجمعة: 4 م - 10 م</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-gradient text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <a href="#home" class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.5v.5c0 1.1.9 2 2 2s2-.9 2-2v-.5c1.2-.7 2-2 2-3.5a4 4 0 0 0-4-4z"/>
+                                <path d="M8 14v.5"/><path d="M16 14v.5"/>
+                                <path d="M11.25 16.25h1.5L12 17l-.75-.75z"/>
+                            </svg>
+                        </div>
+                        <span class="font-display text-xl font-bold">Loving Homes</span>
+                    </a>
+                    <p class="text-white/60 mb-5 text-sm leading-relaxed">
+                        فندق كلاب فاخر نقدم رعاية استثنائية لأصدقائكم المخلصين مع حب واهتمام لا ينتهيان.
+                    </p>
+                    <div class="flex gap-2">
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[var(--accent)] transition-colors" aria-label="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[var(--accent)] transition-colors" aria-label="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[var(--accent)] transition-colors" aria-label="Facebook">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[var(--accent)] transition-colors" aria-label="WhatsApp">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-white/60 hover:text-[var(--accent)] transition-colors">الرئيسية</a></li>
+                        <li><a href="#services" class="text-white/60 hover:text-[var(--accent)] transition-colors">خدماتنا</a></li>
+                        <li><a href="#pricing" class="text-white/60 hover:text-[var(--accent)] transition-colors">الأسعار</a></li>
+                        <li><a href="#booking" class="text-white/60 hover:text-[var(--accent)] transition-colors">الحجز</a></li>
+                        <li><a href="#contact" class="text-white/60 hover:text-[var(--accent)] transition-colors">اتصل بنا</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold mb-4">خدماتنا</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/60 hover:text-[var(--accent)] transition-colors">إقامة فاخرة</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-[var(--accent)] transition-colors">العناية والتجميل</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-[var(--accent)] transition-colors">رعاية نهارية</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-[var(--accent)] transition-colors">تدريب مهني</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-[var(--accent)] transition-colors">رعاية طبية</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold mb-4">النشرة البريدية</h4>
+                    <p class="text-white/60 text-sm mb-3">اشتركوا للحصول على أحدث العروض</p>
+                    <form class="flex gap-2">
+                        <input type="email" placeholder="بريدكم الإلكتروني" class="flex-1 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/45 text-sm focus:outline-none focus:border-[var(--accent)]">
+                        <button type="submit" class="px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-dark)] transition-colors text-sm font-semibold">اشتراك</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/15 pt-6 mt-6 text-center">
+                <p class="text-white/45 text-sm">2024 Loving Homes. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-[var(--tertiary)] to-[var(--tertiary)]/70 flex items-center justify-center mx-auto mb-4">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold mb-2 text-[var(--fg)]">تم إرسال طلبكم بنجاح!</h3>
+            <p class="text-[var(--muted)] mb-6">سنتواصل معكم خلال ساعات قليلة لتأكيد الحجز. شكراً لثقتكم بنا!</p>
+            <button class="btn-primary" onclick="closeModal()">حسناً</button>
+        </div>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const overlay = document.getElementById('overlay');
+        const bookingForm = document.getElementById('bookingForm');
+        const successModal = document.getElementById('successModal');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            menuBtn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+            menuBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        menuBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + sectionId) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        function validateForm() {
+            let isValid = true;
+            const ownerName = document.getElementById('ownerName');
+            const phone = document.getElementById('phone');
+            const dogName = document.getElementById('dogName');
+            const duration = document.getElementById('duration');
+
+            document.querySelectorAll('.form-input').forEach(input => {
+                input.classList.remove('error');
+            });
+
+            if (!ownerName.value.trim()) {
+                ownerName.classList.add('error');
+                isValid = false;
+            }
+
+            const phoneRegex = /^07\d{7}$/;
+            if (!phoneRegex.test(phone.value.trim())) {
+                phone.classList.add('error');
+                isValid = false;
+            }
+
+            if (!dogName.value.trim()) {
+                dogName.classList.add('error');
+                isValid = false;
+            }
+
+            if (!duration.value) {
+                duration.classList.add('error');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (validateForm()) {
+                successModal.classList.add('show');
+                bookingForm.reset();
+            }
+        });
+
+        function closeModal() {
+            successModal.classList.remove('show');
+        }
+
+        successModal.addEventListener('click', function(e) {
+            if (e.target === successModal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeMenu();
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.offsetTop;
+                    const offsetPosition = elementPosition - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
